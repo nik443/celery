@@ -1,3 +1,3 @@
-from .celery import app as celery_app
+from .celery_app import app as my_celery_app
 
-__all__ = ('celery_app',)
+__all__ = ('my_celery_app',)

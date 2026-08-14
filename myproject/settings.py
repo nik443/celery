@@ -25,7 +25,8 @@ SECRET_KEY = 'django-insecure-u0p_k*v@e!j5eo!)tc8zw2(hu84bpnd87nw(j2$97cftptczlk
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -54,7 +55,8 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'myproject.urls'
 
-CELERY_BROKER_URL = "redis://localhost:6379/0"
+CELERY_BROKER_URL = 'redis://redis-service:6379/0'
+# CELERY_BROKER_URL = "redis://localhost:6379/0"
 CELERY_RESULT_BACKEND = "django-db"
 CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
 
@@ -85,8 +87,10 @@ DATABASES = {
         'NAME': 'myproject_db',
         'USER': 'postgres',
         'PASSWORD': 'postgres',
-        'HOST': 'localhost',
-        'PORT': '5444',
+        'HOST': 'postgres-service',
+        'PORT': '5432',
+        # 'HOST': 'localhost',
+        # 'PORT': '5444',
     }
 }
 
