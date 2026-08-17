@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: celery-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: celery-worker
+  template:
+    metadata:
+      labels:
+        app: celery-worker
+    spec:
+      containers:
+      - name: celery-worker
+        image: myproject_django:latest
+        imagePullPolicy: Never
+        command: ["celery"]
+        args: ["-A", "myproject", "worker", "--loglevel=info", "--pool=solo"]
+        env:
+        - name: DJANGO_SETTINGS_MODULE
+          value: "myproject.settings"
+        - name: REDIS_HOST
+          value: "redis-service"
+        - name: DATABASE_HOST
+          value: "postgres-service"
